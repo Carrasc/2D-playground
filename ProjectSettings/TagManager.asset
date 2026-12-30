@@ -16,8 +16,8 @@ TagManager:
   - Ground
   - Enemy
   - Player
-  - 
-  - 
+  - OneWay
+  - Projectile
   - 
   - 
   - 
@@ -38,6 +38,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 1470258369
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0

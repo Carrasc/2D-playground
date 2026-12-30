@@ -1,27 +1,43 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
+using Unity.Cinemachine;
 
 public class CameraShake : MonoBehaviour
 {
-    public static CameraShake Instance { get; private set;}
+    public static CameraShake Instance { get; private set; }
 
-    private CinemachineVirtualCamera cam;
+    private CinemachineBasicMultiChannelPerlin noise;
     private float shakeTimer;
 
     private void Awake()
     {
         Instance = this;
-        cam = GetComponent<CinemachineVirtualCamera>();
+        noise = GetComponent<CinemachineBasicMultiChannelPerlin>();
+        noise.AmplitudeGain = 0f;
+        if (!TryGetComponent(out KeepPlayerInView _))
+            gameObject.AddComponent<KeepPlayerInView>();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    // Safe to call from anywhere, does nothing in a scene without a shaking camera
+    public static void Shake(float intensity, float time)
+    {
+        if (Instance != null)
+            Instance.ShakeCamera(intensity, time);
     }
 
     public void ShakeCamera(float intensity, float time)
     {
-        CinemachineBasicMultiChannelPerlin CinemachineBasicMultiChannelPerlin = cam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
-        CinemachineBasicMultiChannelPerlin.m_AmplitudeGain = intensity;
-        shakeTimer = time;
+        // A small shake never cuts a stronger one short
+        if (shakeTimer > 0f && noise.AmplitudeGain > intensity)
+            return;
 
+        noise.AmplitudeGain = intensity;
+        shakeTimer = time;
     }
 
     private void Update()
@@ -29,10 +45,9 @@ public class CameraShake : MonoBehaviour
         if (shakeTimer > 0)
         {
             shakeTimer -= Time.deltaTime;
-            if(shakeTimer <= 0f)
+            if (shakeTimer <= 0f)
             {
-                CinemachineBasicMultiChannelPerlin CinemachineBasicMultiChannelPerlin = cam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
-                CinemachineBasicMultiChannelPerlin.m_AmplitudeGain = 0f;
+                noise.AmplitudeGain = 0f;
             }
         }
     }

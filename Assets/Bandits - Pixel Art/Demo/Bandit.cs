@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections;
 
 public class Bandit : MonoBehaviour {
@@ -35,7 +36,9 @@ public class Bandit : MonoBehaviour {
         }
 
         // -- Handle input and movement --
-        float inputX = Input.GetAxis("Horizontal");
+        Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
+        float inputX = InputSystem.actions.FindAction("Player/Move", true).ReadValue<Vector2>().x;
 
         // Swap direction of sprite depending on walk direction
         if (inputX > 0)
@@ -44,14 +47,14 @@ public class Bandit : MonoBehaviour {
             transform.localScale = new Vector3(1.0f, 1.0f, 1.0f);
 
         // Move
-        m_body2d.velocity = new Vector2(inputX * m_speed, m_body2d.velocity.y);
+        m_body2d.linearVelocity = new Vector2(inputX * m_speed, m_body2d.linearVelocity.y);
 
         //Set AirSpeed in animator
-        m_animator.SetFloat("AirSpeed", m_body2d.velocity.y);
+        m_animator.SetFloat("AirSpeed", m_body2d.linearVelocity.y);
 
         // -- Handle Animations --
         //Death
-        if (Input.GetKeyDown("e")) {
+        if (keyboard != null && keyboard.eKey.wasPressedThisFrame) {
             if(!m_isDead)
                 m_animator.SetTrigger("Death");
             else
@@ -61,24 +64,24 @@ public class Bandit : MonoBehaviour {
         }
             
         //Hurt
-        else if (Input.GetKeyDown("q"))
+        else if (keyboard != null && keyboard.qKey.wasPressedThisFrame)
             m_animator.SetTrigger("Hurt");
 
         //Attack
-        else if(Input.GetMouseButtonDown(0)) {
+        else if(mouse != null && mouse.leftButton.wasPressedThisFrame) {
             m_animator.SetTrigger("Attack");
         }
 
         //Change between idle and combat idle
-        else if (Input.GetKeyDown("f"))
+        else if (keyboard != null && keyboard.fKey.wasPressedThisFrame)
             m_combatIdle = !m_combatIdle;
 
         //Jump
-        else if (Input.GetKeyDown("space") && m_grounded) {
+        else if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame && m_grounded) {
             m_animator.SetTrigger("Jump");
             m_grounded = false;
             m_animator.SetBool("Grounded", m_grounded);
-            m_body2d.velocity = new Vector2(m_body2d.velocity.x, m_jumpForce);
+            m_body2d.linearVelocity = new Vector2(m_body2d.linearVelocity.x, m_jumpForce);
             m_groundSensor.Disable(0.2f);
         }
 

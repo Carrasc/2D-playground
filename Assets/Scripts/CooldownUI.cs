@@ -1,32 +1,23 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Dash cooldown overlay. It reads the real dash state, so it can never disagree with the player.
 public class CooldownUI : MonoBehaviour
 {
     public Image imageCooldown;
-    public float cooldown = 5;
-    bool isCooldown;
+    public float cooldown = 5;      // Not used any more (the player owns the cooldown), kept so old scenes load cleanly
 
-    // Update is called once per frame
+    private CharacterController2D player;
+
     void Update()
     {
-        if(Input.GetButtonDown("Fire3") && !isCooldown)
+        if (player == null)
         {
-            imageCooldown.fillAmount = 1;
-            isCooldown = true;
+            GameObject playerObject = GameObject.FindWithTag("Player");
+            if (playerObject == null || !playerObject.TryGetComponent(out player))
+                return;
         }
 
-        if (isCooldown)
-        {
-            imageCooldown.fillAmount -= 1 / cooldown * Time.deltaTime;
-
-            if (imageCooldown.fillAmount <= 0)
-            {
-                imageCooldown.fillAmount = 0;
-                isCooldown = false;
-            }
-        }
+        imageCooldown.fillAmount = player.DashCooldownFraction;
     }
 }

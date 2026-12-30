@@ -1,0 +1,387 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4534077313878132859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2767711522964820853}
+  - component: {fileID: 835436163781320475}
+  - component: {fileID: 6894286864176743579}
+  - component: {fileID: 6138566326636988342}
+  - component: {fileID: 4984907064869283826}
+  - component: {fileID: 9013508187188799891}
+  - component: {fileID: 5365608728919581599}
+  m_Layer: 0
+  m_Name: GameSystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2767711522964820853
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &835436163781320475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f55f0b4b2515d1244a72621c77ecd824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow
+  comboTime: 4
+  comboBonus: 0.1
+  maxComboBonusSteps: 20
+  hitStopScale: 0.05
+  deathSlowMotion: 0.35
+  gameOverDelay: 1.1
+  normalTimeScale: 1
+--- !u!114 &6894286864176743579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15cbcefa9ca0c9409690076921e692c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrades
+  dashExplosionRadius: 2.4
+  dashExplosionDamage: 80
+  rareWeight: 0.35
+  rareWeightPerWave: 0.06
+  maxRareWeight: 1.2
+  legendaryWeight: 0.06
+  legendaryFrom: 6
+  bossEvery: 5
+  sureRareFrom: 3
+--- !u!114 &6138566326636988342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c7a88d3424d7b2489a9ac8878959ff4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameFx
+  hitSparkFrames:
+  - {fileID: 1286651091, guid: 409456175cd7b584f9a9e230d0b8c8eb, type: 3}
+  - {fileID: 457323257, guid: 409456175cd7b584f9a9e230d0b8c8eb, type: 3}
+  - {fileID: 1534026063, guid: 409456175cd7b584f9a9e230d0b8c8eb, type: 3}
+  - {fileID: -1392885013, guid: 409456175cd7b584f9a9e230d0b8c8eb, type: 3}
+  - {fileID: 1389701944, guid: 409456175cd7b584f9a9e230d0b8c8eb, type: 3}
+  explosionFrames:
+  - {fileID: -586842956, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: -1553813038, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: -1863048893, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: -1084173427, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: -1606074985, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: 1343499791, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: 1364845571, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  - {fileID: -375313822, guid: ec27a7ba1a24d9744a858fc8205981c1, type: 3}
+  portalFrames:
+  - {fileID: 797208244, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: -1940978287, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: 809317093, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: 1984742628, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: -2074614431, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: 1523351192, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: 1609329737, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  - {fileID: 1225359743, guid: 6b7a755420b0b1c41b4080ffffbddb12, type: 3}
+  smokeFrames:
+  - {fileID: 21300000, guid: 29173e8a5bea64842ab011da7930eac2, type: 2}
+  - {fileID: 1179967096945452477, guid: 29173e8a5bea64842ab011da7930eac2, type: 2}
+  - {fileID: -4631289076924492817, guid: 29173e8a5bea64842ab011da7930eac2, type: 2}
+  - {fileID: -1409069493918684466, guid: 29173e8a5bea64842ab011da7930eac2, type: 2}
+  - {fileID: 7755804132307692357, guid: 29173e8a5bea64842ab011da7930eac2, type: 2}
+  markerSprite: {fileID: 21300000, guid: 64dc0dbfb02784d469eff9df0b4e918b, type: 3}
+  portalHold: 0.3
+  maxBlood: 12
+  bloodTime: 6
+--- !u!114 &4984907064869283826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36aa63516b961874ba833047035fff59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveDirector
+  difficulty: 1
+  kinds:
+  - name: Runner
+    prefab: {fileID: 6162984339094355617, guid: 311ec13dad37b7b4b9d15ec1c2560c20, type: 3}
+    spawnKind: 0
+    cost: 1
+  - name: Archer
+    prefab: {fileID: 8970057209452983583, guid: 08f16080f0264c44883b9bac42bcdf46, type: 3}
+    spawnKind: 0
+    cost: 2
+  - name: Charger
+    prefab: {fileID: 950460034649352183, guid: 9660136a25e948046b89835ae68ae838, type: 3}
+    spawnKind: 0
+    cost: 2
+  - name: Shieldbearer
+    prefab: {fileID: 1945069623281303367, guid: 2f530bd47af4ab4429008f6329992056, type: 3}
+    spawnKind: 0
+    cost: 2
+  - name: Flyer
+    prefab: {fileID: 2318787085928379005, guid: c69951ca610359445b64b7072677c334, type: 3}
+    spawnKind: 1
+    cost: 2
+  - name: Brute
+    prefab: {fileID: 5200532615415819086, guid: 4a5ff08658e2dad4d85885c02819ee4e, type: 3}
+    spawnKind: 0
+    cost: 4
+  - name: Bomber
+    prefab: {fileID: 6309006553549734174, guid: ef2da23181437654e9dd43c3d8044d1c, type: 3}
+    spawnKind: 1
+    cost: 3
+  - name: Hexer
+    prefab: {fileID: 8875532329301609276, guid: 1cc74a29004e4904d8bfd7d35973bfa7, type: 3}
+    spawnKind: 1
+    cost: 3
+  openingWaves:
+  - name: Bandits
+    groups:
+    - kind: Runner
+      count: 4
+    elites: 0
+  - name: Bowmen
+    groups:
+    - kind: Archer
+      count: 1
+    - kind: Runner
+      count: 4
+    elites: 0
+  - name: Hell cats
+    groups:
+    - kind: Charger
+      count: 2
+    - kind: Runner
+      count: 3
+    - kind: Archer
+      count: 1
+    elites: 0
+  - name: Shields
+    groups:
+    - kind: Shieldbearer
+      count: 2
+    - kind: Archer
+      count: 2
+    - kind: Runner
+      count: 2
+    elites: 0
+  - name: Ghosts
+    groups:
+    - kind: Flyer
+      count: 4
+    - kind: Runner
+      count: 4
+    - kind: Charger
+      count: 2
+    elites: 0
+  - name: The brute
+    groups:
+    - kind: Brute
+      count: 2
+    - kind: Archer
+      count: 3
+    - kind: Runner
+      count: 3
+    elites: 0
+  - name: Bombs
+    groups:
+    - kind: Bomber
+      count: 3
+    - kind: Shieldbearer
+      count: 3
+    - kind: Runner
+      count: 4
+    elites: 0
+  - name: The hexer
+    groups:
+    - kind: Hexer
+      count: 1
+    - kind: Runner
+      count: 3
+    - kind: Brute
+      count: 1
+    - kind: Charger
+      count: 2
+    - kind: Archer
+      count: 1
+    - kind: Runner
+      count: 2
+    elites: 0
+  themes:
+  - name: Hunt
+    groups:
+    - kind: Charger
+      count: 2
+    - kind: Runner
+      count: 2
+    - kind: Flyer
+      count: 1
+    elites: 0
+  - name: Siege
+    groups:
+    - kind: Shieldbearer
+      count: 2
+    - kind: Archer
+      count: 2
+    - kind: Bomber
+      count: 1
+    elites: 0
+  - name: Haunting
+    groups:
+    - kind: Flyer
+      count: 2
+    - kind: Hexer
+      count: 1
+    - kind: Runner
+      count: 1
+    elites: 0
+  - name: Iron
+    groups:
+    - kind: Brute
+      count: 1
+    - kind: Shieldbearer
+      count: 1
+    - kind: Hexer
+      count: 1
+    - kind: Runner
+      count: 1
+    elites: 0
+  - name: Crossfire
+    groups:
+    - kind: Archer
+      count: 2
+    - kind: Bomber
+      count: 1
+    - kind: Charger
+      count: 1
+    elites: 0
+  - name: Everybody
+    groups:
+    - kind: Runner
+      count: 1
+    - kind: Charger
+      count: 1
+    - kind: Archer
+      count: 1
+    - kind: Flyer
+      count: 1
+    - kind: Brute
+      count: 1
+    - kind: Bomber
+      count: 1
+    - kind: Shieldbearer
+      count: 1
+    elites: 0
+  bosses:
+  - prefab: {fileID: 3157565391419409343, guid: 44077ad64b0c562429849e00cb1a975d, type: 3}
+    spawnKind: 0
+    helpers:
+    - kind: Runner
+      count: 2
+    - kind: Archer
+      count: 1
+  - prefab: {fileID: 2906048952457453521, guid: c11a2f49fbfae99438402f623691f081, type: 3}
+    spawnKind: 1
+    helpers:
+    - kind: Runner
+      count: 2
+    - kind: Flyer
+      count: 1
+  firstAlive: 3
+  alivePerWave: 0.7
+  maxAlive: 7
+  themeBudget: 17
+  budgetPerWave: 1.6
+  maxBudget: 26
+  spawnInterval: 1.1
+  firstSkill: 0.15
+  skillPerWave: 0.09
+  slowRhythm: 1.15
+  fastRhythm: 0.4
+  firstAttackers: 2
+  maxAttackers: 4
+  wavesPerAttacker: 4
+  scalingStart: 5
+  healthPerWave: 0.08
+  speedPerWave: 0.02
+  maxSpeed: 1.35
+  cooldownPerWave: 0.04
+  minCooldown: 0.55
+  bossHealthPerRound: 0.4
+  firstEliteWave: 9
+  maxElites: 4
+  eliteMaterial: {fileID: 2100000, guid: 3dd98f5655dd40f438f6c4080b46a9ce, type: 2}
+  eliteBomb: {fileID: 1455705178229761513, guid: d664b0c843b08c046bcca9dbd25e959c, type: 3}
+  startDelay: 1.5
+  rewardDelay: 1.2
+  breather: 3
+  heartPrefab: {fileID: 344936795584998052, guid: 345f01f43c3fe3c47ba7e44a741e5869, type: 3}
+  heartDropChance: 0.05
+  minSpawnDistance: 8
+  maxSpawnDistance: 24
+--- !u!114 &9013508187188799891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d87cc7db3c4a4e409cc43ace844258d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySquad
+  maxAttackers: 2
+  maxShooters: 1
+  rhythm: 0.7
+  skill: 0
+  roleTime: 0.6
+  mercyTime: 0.55
+--- !u!114 &5365608728919581599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4534077313878132859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ba92d515c5a6d499ffdf2f67b1dd0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NavMap
+  millisecondsPerFrame: 4

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac1e5fb1e5efa1741a6a57aa374bef4f, type: 3}
+  m_Name: UpgradeIcons
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeIcons
+  icons:
+  - id: damage
+    sprite: {fileID: -537294505, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: attack_speed
+    sprite: {fileID: -668001558, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: reach
+    sprite: {fileID: 1904003278, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: heart
+    sprite: {fileID: 1121197740, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: lifesteal
+    sprite: {fileID: -810762345, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: dash_cooldown
+    sprite: {fileID: -1707258076, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: dash_damage
+    sprite: {fileID: -2078322859, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: dash_explosion
+    sprite: {fileID: 1599297112, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: dash_flow
+    sprite: {fileID: 1892823771, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: guard
+    sprite: {fileID: -344825516, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: move_speed
+    sprite: {fileID: 1882359399, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: jump_height
+    sprite: {fileID: -170391004, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: double_jump
+    sprite: {fileID: 1146860896, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: dash_distance
+    sprite: {fileID: -1435962221, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: dash_charge
+    sprite: {fileID: 1213399887, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: crit
+    sprite: {fileID: -777420192, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: burn
+    sprite: {fileID: -370226348, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: frost
+    sprite: {fileID: 1435353792, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: chain
+    sprite: {fileID: 1265046293, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: sword_wave
+    sprite: {fileID: 352240010, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: thorns
+    sprite: {fileID: -817907002, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: parry
+    sprite: {fileID: -1857488130, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: berserk
+    sprite: {fileID: -960336217, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: magnet
+    sprite: {fileID: 612023209, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: momentum
+    sprite: {fileID: 72966584, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: execute
+    sprite: {fileID: 1361066121, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: shadow
+    sprite: {fileID: -700660563, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: pogo
+    sprite: {fileID: -840126921, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: petal_guard
+    sprite: {fileID: -951110796, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  - id: second_life
+    sprite: {fileID: 1606560417, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}
+  defaultIcon: {fileID: 1606555543, guid: bbd2065e6009e174c8c41a00928571c1, type: 3}

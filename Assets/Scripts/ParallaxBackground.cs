@@ -30,7 +30,6 @@ public class ParallaxBackground : MonoBehaviour
         // The * 8 is simply the current scale of the sprite, need to automate that part
         if (Mathf.Abs( cameraTransform.position.x - transform.position.x ) >= textureUnitSizeX)
         {
-            Debug.Log("WOOOOOOW");
             float offsetPositionX = (cameraTransform.position.x - transform.position.x) % textureUnitSizeX;
             transform.position = new Vector3(cameraTransform.position.x + offsetPositionX, transform.position.y);
         }
