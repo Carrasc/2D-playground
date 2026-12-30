@@ -2,6 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// One blow: its animation and the box that hurts. "<clip>_windup" is the warning that belongs to it.
+[System.Serializable]
+public class Blow
+{
+    public string clip;
+    public SlashKind kind;
+    public Vector2 offset, size;        // Of the box, seen from the feet, facing right
+    public float seconds;               // How long the box hurts
+    public float clipSeconds;           // How long the whole animation takes
+    public float speed;                 // Of the step forward
+
+    public string Windup { get { return clip + "_windup"; } }
+
+    public Blow(string clip, SlashKind kind, Vector2 offset, Vector2 size, float seconds, float clipSeconds, float speed)
+    {
+        this.clip = clip;
+        this.kind = kind;
+        this.offset = offset;
+        this.size = size;
+        this.seconds = seconds;
+        this.clipSeconds = clipSeconds;
+        this.speed = speed;
+    }
+}
+
 /// Movement for enemies that walk. It follows the routes of the NavMap: takes steps at a run, jumps gaps,
 /// kicks off walls and drops through platforms. How far it still has to go is what counts as progress.
 [RequireComponent(typeof(OneWayDropper))]
@@ -11,6 +36,7 @@ public abstract class GroundEnemyAI : EnemyAI
     [SerializeField] private float jumpPause = 0f;          // Heavy ones gather themselves before a jump
     [SerializeField] private float replanTime = 0.35f;
 
+    protected override bool OnFloor { get { return IsGrounded && rb.linearVelocity.y < 0.5f; } }
     protected bool IsGrounded { get; private set; }
     /// Jumping, falling or hanging on a wall because of the route
     protected bool InFlight { get { return flying || clinging || !IsGrounded; } }
@@ -64,7 +90,7 @@ public abstract class GroundEnemyAI : EnemyAI
         else if (IsGrounded)
         {
             Accelerate(0f);
-            book.Play("idle");
+            anim.Stop();
         }
     }
 
@@ -102,6 +128,27 @@ public abstract class GroundEnemyAI : EnemyAI
         rb.linearVelocity = new Vector2(x, rb.linearVelocity.y);
     }
 
+    // Whoever dies in the air comes down first
+    protected override IEnumerator DeathFall()
+    {
+        anim.Do("hurt");
+        rb.gravityScale = 0f;
+        float speed = 0f;
+        for (float t = 0f; t < 1.5f; t += Time.fixedDeltaTime)
+        {
+            RaycastHit2D floor = Physics2D.BoxCast(Feet + Vector2.up * 0.2f, new Vector2(body.size.x * 0.9f, 0.1f), 0f, Vector2.down, 0.2f + speed * Time.fixedDeltaTime, FloorMask);
+            if (floor && floor.distance > 0f)
+            {
+                rb.position += Vector2.down * (floor.distance - 0.15f);
+                break;
+            }
+            speed += NavMap.Gravity * Time.fixedDeltaTime;
+            rb.linearVelocity = new Vector2(0f, -speed);
+            yield return new WaitForFixedUpdate();
+        }
+        rb.linearVelocity = Vector2.zero;
+    }
+
     // ---- Following a route ----
 
     /// Goes to the place closest to the goal. True once it is there (or as close as it can get).
@@ -116,7 +163,7 @@ public abstract class GroundEnemyAI : EnemyAI
         {
             // Knocked into the air: come down first
             at = -1;
-            book.Play("jump");
+            anim.Stop();
             return false;
         }
         if (Map == null || !nav.ready)
@@ -259,7 +306,7 @@ public abstract class GroundEnemyAI : EnemyAI
 
         Accelerate(velocity);
         Face(moving ? velocity : ToPlayer.x);
-        book.Play(moving ? "run" : "idle", false, moving ? Mathf.Clamp(Mathf.Abs(velocity) / moveSpeed, 0.6f, 1.6f) : 1f);
+        anim.Stop();
     }
 
     // Before the routes are ready
@@ -300,7 +347,7 @@ public abstract class GroundEnemyAI : EnemyAI
         flightTarget = link.to;
         left -= link.cost;
         step++;
-        book.Play("jump", true);
+        anim.Stop();
     }
 
     private void Fly()
@@ -372,6 +419,13 @@ public abstract class GroundEnemyAI : EnemyAI
         return true;
     }
 
+    /// Where to land so that a blow to the front meets the player. On top of them when there is no floor in front.
+    protected Vector2 InFrontOfPlayer(float distance)
+    {
+        Vector2 spot = squad.LandingSpot;
+        return FindFloor(spot + new Vector2(-SideOfPlayer * distance, 0.4f), out Vector2 near) && Mathf.Abs(near.y - spot.y) < 0.6f ? near : spot;
+    }
+
     /// The floor under a point, where this body has room to stand
     protected bool FindFloor(Vector2 point, out Vector2 floor)
     {
@@ -394,7 +448,7 @@ public abstract class GroundEnemyAI : EnemyAI
         if (!TryLeap(spot, apex, out float time))
             yield break;
         Face(ToPlayer.x);
-        book.Play("jump", true);
+        anim.Stop();
         yield return UntilLanded(time + 0.3f);
         rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
         Face(ToPlayer.x);
@@ -430,7 +484,7 @@ public abstract class GroundEnemyAI : EnemyAI
     private IEnumerator Taunt()
     {
         Face(ToPlayer.x);
-        book.Play("jump", true);
+        anim.Stop();
         rb.linearVelocity = new Vector2(0f, 9f);
         yield return UntilLanded(0.6f);
     }
@@ -443,7 +497,7 @@ public abstract class GroundEnemyAI : EnemyAI
         {
             Accelerate(direction * RunSpeed * 0.55f);
             Face(ToPlayer.x);
-            book.Play("run", false, 0.7f);
+            anim.Stop();
             yield return null;
         }
     }
@@ -464,6 +518,31 @@ public abstract class GroundEnemyAI : EnemyAI
             yield return null;
         }
         unstoppable = false;
+    }
+
+    /// The warning and the blow
+    protected IEnumerator Swing(Blow blow, float warningTime)
+    {
+        yield return Telegraph(warningTime, blow.Windup);
+        yield return Strike(blow);
+    }
+
+    /// Picture, effect and box start in the same step. A blow in the air may take longer than usual.
+    protected IEnumerator Strike(Blow blow, float seconds = 0f)
+    {
+        if (seconds <= 0f)
+            seconds = blow.seconds;
+        anim.Do(blow.clip, blow.clipSeconds * seconds / blow.seconds);
+        AttackFx.Slash(blow.kind, (Vector2)transform.position + new Vector2(blow.offset.x * Facing, blow.offset.y), blow.size, Facing, seconds / Life.SpeedFactor, slashTint, transform);
+        return Strike(blow.offset, blow.size, seconds, blow.speed);
+    }
+
+    /// Holds the last picture of a blow for a moment, then relaxes
+    protected IEnumerator Settle(float seconds, float hold = 0.25f)
+    {
+        yield return Recover(Mathf.Min(seconds, hold));
+        anim.Stop();
+        yield return Recover(seconds - hold);
     }
 
     /// Standing still after a blow: the time to strike back

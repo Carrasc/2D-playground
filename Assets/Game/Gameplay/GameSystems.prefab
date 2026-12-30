@@ -137,191 +137,216 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveDirector
   difficulty: 1
   kinds:
-  - name: Runner
+  - name: Ronin
     prefab: {fileID: 6162984339094355617, guid: 311ec13dad37b7b4b9d15ec1c2560c20, type: 3}
     spawnKind: 0
     cost: 1
-  - name: Archer
+  - name: Rat
+    prefab: {fileID: 950460034649352183, guid: 9660136a25e948046b89835ae68ae838, type: 3}
+    spawnKind: 0
+    cost: 1
+  - name: Huntress
     prefab: {fileID: 8970057209452983583, guid: 08f16080f0264c44883b9bac42bcdf46, type: 3}
     spawnKind: 0
     cost: 2
-  - name: Charger
-    prefab: {fileID: 950460034649352183, guid: 9660136a25e948046b89835ae68ae838, type: 3}
-    spawnKind: 0
-    cost: 2
-  - name: Shieldbearer
+  - name: Mimic
     prefab: {fileID: 1945069623281303367, guid: 2f530bd47af4ab4429008f6329992056, type: 3}
     spawnKind: 0
     cost: 2
-  - name: Flyer
-    prefab: {fileID: 2318787085928379005, guid: c69951ca610359445b64b7072677c334, type: 3}
-    spawnKind: 1
+  - name: Slime
+    prefab: {fileID: 1458083554740976088, guid: 9cf2d83ded29a32439d77918b0691f89, type: 3}
+    spawnKind: 0
     cost: 2
-  - name: Brute
+  - name: Butcher
     prefab: {fileID: 5200532615415819086, guid: 4a5ff08658e2dad4d85885c02819ee4e, type: 3}
     spawnKind: 0
     cost: 4
-  - name: Bomber
+  - name: Witch
+    prefab: {fileID: 2318787085928379005, guid: c69951ca610359445b64b7072677c334, type: 3}
+    spawnKind: 1
+    cost: 3
+  - name: Bat
     prefab: {fileID: 6309006553549734174, guid: ef2da23181437654e9dd43c3d8044d1c, type: 3}
     spawnKind: 1
-    cost: 3
-  - name: Hexer
-    prefab: {fileID: 8875532329301609276, guid: 1cc74a29004e4904d8bfd7d35973bfa7, type: 3}
-    spawnKind: 1
-    cost: 3
+    cost: 1
   openingWaves:
-  - name: Bandits
+  - name: Swordsmen
     groups:
-    - kind: Runner
+    - kind: Ronin
       count: 4
     elites: 0
-  - name: Bowmen
+  - name: Rats
     groups:
-    - kind: Archer
+    - kind: Rat
+      count: 3
+    - kind: Ronin
+      count: 2
+    - kind: Rat
+      count: 2
+    elites: 0
+  - name: Spears
+    groups:
+    - kind: Huntress
       count: 1
-    - kind: Runner
+    - kind: Ronin
+      count: 3
+    - kind: Rat
+      count: 3
+    - kind: Huntress
+      count: 1
+    elites: 0
+  - name: Slimes
+    groups:
+    - kind: Slime
+      count: 2
+    - kind: Ronin
+      count: 2
+    - kind: Huntress
+      count: 1
+    - kind: Slime
+      count: 1
+    - kind: Ronin
+      count: 1
+    elites: 0
+  - name: Bats
+    groups:
+    - kind: Bat
+      count: 3
+    - kind: Ronin
+      count: 3
+    - kind: Rat
+      count: 3
+    - kind: Bat
+      count: 2
+    elites: 0
+  - name: Chests
+    groups:
+    - kind: Mimic
+      count: 2
+    - kind: Huntress
+      count: 2
+    - kind: Ronin
+      count: 3
+    - kind: Slime
+      count: 1
+    elites: 0
+  - name: The witch
+    groups:
+    - kind: Witch
+      count: 1
+    - kind: Rat
       count: 4
-    elites: 0
-  - name: Hell cats
-    groups:
-    - kind: Charger
+    - kind: Ronin
       count: 2
-    - kind: Runner
-      count: 3
-    - kind: Archer
+    - kind: Mimic
+      count: 1
+    - kind: Witch
       count: 1
     elites: 0
-  - name: Shields
+  - name: The butcher
     groups:
-    - kind: Shieldbearer
-      count: 2
-    - kind: Archer
-      count: 2
-    - kind: Runner
-      count: 2
-    elites: 0
-  - name: Ghosts
-    groups:
-    - kind: Flyer
-      count: 4
-    - kind: Runner
-      count: 4
-    - kind: Charger
-      count: 2
-    elites: 0
-  - name: The brute
-    groups:
-    - kind: Brute
-      count: 2
-    - kind: Archer
-      count: 3
-    - kind: Runner
-      count: 3
-    elites: 0
-  - name: Bombs
-    groups:
-    - kind: Bomber
-      count: 3
-    - kind: Shieldbearer
-      count: 3
-    - kind: Runner
-      count: 4
-    elites: 0
-  - name: The hexer
-    groups:
-    - kind: Hexer
+    - kind: Butcher
       count: 1
-    - kind: Runner
+    - kind: Ronin
       count: 3
-    - kind: Brute
+    - kind: Bat
+      count: 3
+    - kind: Butcher
       count: 1
-    - kind: Charger
-      count: 2
-    - kind: Archer
-      count: 1
-    - kind: Runner
+    - kind: Huntress
       count: 2
     elites: 0
   themes:
   - name: Hunt
     groups:
-    - kind: Charger
+    - kind: Rat
+      count: 3
+    - kind: Ronin
       count: 2
-    - kind: Runner
+    - kind: Bat
       count: 2
-    - kind: Flyer
-      count: 1
     elites: 0
   - name: Siege
     groups:
-    - kind: Shieldbearer
+    - kind: Mimic
       count: 2
-    - kind: Archer
+    - kind: Huntress
       count: 2
-    - kind: Bomber
-      count: 1
+    - kind: Bat
+      count: 3
     elites: 0
-  - name: Haunting
+  - name: Coven
     groups:
-    - kind: Flyer
+    - kind: Witch
       count: 2
-    - kind: Hexer
-      count: 1
-    - kind: Runner
-      count: 1
+    - kind: Slime
+      count: 2
+    - kind: Rat
+      count: 2
     elites: 0
   - name: Iron
     groups:
-    - kind: Brute
+    - kind: Butcher
       count: 1
-    - kind: Shieldbearer
+    - kind: Mimic
       count: 1
-    - kind: Hexer
-      count: 1
-    - kind: Runner
+    - kind: Ronin
+      count: 2
+    - kind: Witch
       count: 1
     elites: 0
   - name: Crossfire
     groups:
-    - kind: Archer
+    - kind: Huntress
       count: 2
-    - kind: Bomber
+    - kind: Witch
       count: 1
-    - kind: Charger
+    - kind: Rat
+      count: 2
+    elites: 0
+  - name: Swamp
+    groups:
+    - kind: Slime
+      count: 2
+    - kind: Bat
+      count: 3
+    - kind: Huntress
       count: 1
     elites: 0
   - name: Everybody
     groups:
-    - kind: Runner
+    - kind: Ronin
       count: 1
-    - kind: Charger
+    - kind: Rat
       count: 1
-    - kind: Archer
+    - kind: Huntress
       count: 1
-    - kind: Flyer
+    - kind: Bat
+      count: 2
+    - kind: Butcher
       count: 1
-    - kind: Brute
+    - kind: Witch
       count: 1
-    - kind: Bomber
+    - kind: Mimic
       count: 1
-    - kind: Shieldbearer
+    - kind: Slime
       count: 1
     elites: 0
   bosses:
   - prefab: {fileID: 3157565391419409343, guid: 44077ad64b0c562429849e00cb1a975d, type: 3}
     spawnKind: 0
     helpers:
-    - kind: Runner
+    - kind: Ronin
       count: 2
-    - kind: Archer
+    - kind: Huntress
       count: 1
   - prefab: {fileID: 2906048952457453521, guid: c11a2f49fbfae99438402f623691f081, type: 3}
     spawnKind: 1
     helpers:
-    - kind: Runner
+    - kind: Slime
       count: 2
-    - kind: Flyer
-      count: 1
+    - kind: Bat
+      count: 3
   firstAlive: 3
   alivePerWave: 0.7
   maxAlive: 7
@@ -343,6 +368,23 @@ MonoBehaviour:
   cooldownPerWave: 0.04
   minCooldown: 0.55
   bossHealthPerRound: 0.4
+  lateFrom: 20
+  lateBudgetPerWave: 0.9
+  lateMaxBudget: 80
+  wavesPerExtraAlive: 6
+  lateMaxAlive: 14
+  wavesPerExtraAttacker: 12
+  lateMaxAttackers: 7
+  wavesPerExtraShooter: 15
+  lateMaxShooters: 4
+  wavesPerExtraElite: 4
+  lateMaxElites: 14
+  lateRhythm: 0.55
+  lateSpawnInterval: 0.5
+  lateLength: 40
+  deadlyElitesFrom: 30
+  wavesPerExtraHelper: 15
+  lateBossHealthPerWave: 0.04
   firstEliteWave: 9
   maxElites: 4
   eliteMaterial: {fileID: 2100000, guid: 3dd98f5655dd40f438f6c4080b46a9ce, type: 2}
@@ -352,6 +394,8 @@ MonoBehaviour:
   breather: 3
   heartPrefab: {fileID: 344936795584998052, guid: 345f01f43c3fe3c47ba7e44a741e5869, type: 3}
   heartDropChance: 0.05
+  heartsPerTenWaves: 0.5
+  minHeartDropChance: 0.01
   minSpawnDistance: 8
   maxSpawnDistance: 24
 --- !u!114 &9013508187188799891

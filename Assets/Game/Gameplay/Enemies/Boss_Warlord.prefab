@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 4268418813524792965}
   - component: {fileID: 4846230165069147932}
   - component: {fileID: 8654904049814146456}
-  - component: {fileID: 7489056254398691666}
   - component: {fileID: 681636859560610407}
   - component: {fileID: 3157565391419409343}
+  - component: {fileID: 5126091352199793402}
   m_Layer: 9
   m_Name: Boss_Warlord
   m_TagString: Untagged
@@ -134,78 +134,6 @@ MonoBehaviour:
   flashMaterial: {fileID: 2100000, guid: 92ffb89cd5cd4cf4cb0859790efbc511, type: 2}
   flashTime: 0.08
   barHeight: 0.35
---- !u!114 &7489056254398691666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4748734859885547286}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb771d7b1e67b6046bf1edc50cc65bab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipbook
-  target: {fileID: 7440690748830853397}
-  clips:
-  - name: idle
-    frames:
-    - {fileID: 5808690400264076420, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -5859733816085005458, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 5847848766810438067, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -3476513488492672112, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 5
-    loop: 1
-  - name: run
-    frames:
-    - {fileID: 8089029613523471383, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -5585187633789092385, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -5713608719852243534, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -597840458360111447, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -6925362831005893078, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 5630834786417311145, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -2984440056580068338, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 9102324017928926642, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 13
-    loop: 1
-  - name: windup
-    frames:
-    - {fileID: 2120289224224599399, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 8754197986680692028, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 7398561905129092440, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -3152595804897179457, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 9
-    loop: 0
-  - name: swing
-    frames:
-    - {fileID: 144037939990238608, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -7745811268756713544, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: -7652536417057600569, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 8623843197254675637, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 16
-    loop: 0
-  - name: jump
-    frames:
-    - {fileID: -4044855286059756317, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 10
-    loop: 0
-  - name: crouch
-    frames:
-    - {fileID: 5020131603364337279, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 2120289224224599399, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 8
-    loop: 0
-  - name: hurt
-    frames:
-    - {fileID: 5020131603364337279, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    - {fileID: 2367768365477150652, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 10
-    loop: 0
-  - name: death
-    frames:
-    - {fileID: 6187208133738350665, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
-    fps: 10
-    loop: 0
 --- !u!114 &681636859560610407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,17 +165,19 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c86bcbb3501ecdc439263959726f66a1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OniAI
+  m_EditorClassIdentifier: Assembly-CSharp::WarlordAI
   moveSpeed: 5
   acceleration: 60
   hearts: 1
   windup: 0.6
   attackCooldown: 0.7
-  artFacesRight: 0
+  artFacesRight: 1
   sprite: {fileID: 7440690748830853397}
   warning: {fileID: 5369521057884009429}
   warningTint: {r: 1, g: 0.65, b: 0.55, a: 1}
-  bodyTint: {r: 1, g: 0.62, b: 0.62, a: 1}
+  bodyTint: {r: 1, g: 1, b: 1, a: 1}
+  slashTint: {r: 1, g: 0.52, b: 0.2, a: 1}
+  strideSpeed: 10.2
   staggerLimit: 1
   staggerTime: 0.24
   steadyTime: 1.6
@@ -259,11 +189,61 @@ MonoBehaviour:
   title: The Hollow Warlord
   recovery: 0.8
   brokenTime: 2
-  chargeSpeed: 17
-  cutOffset: {x: 2.2, y: 1.6}
-  cutSize: {x: 4, y: 3}
   shockwave: {fileID: 6924841438812263208, guid: d3f5bb01de7d0a244bfddb43e10354fe, type: 3}
   rock: {fileID: 5308159029393044546, guid: 40280066edd8e8e4d89cb9caf64c35e1, type: 3}
+  overhead:
+    clip: attack1
+    kind: 1
+    offset: {x: 2.2, y: 3.35}
+    size: {x: 5.5, y: 6.7}
+    seconds: 0.15
+    clipSeconds: 0.22
+    speed: 10
+  rising:
+    clip: attack2
+    kind: 2
+    offset: {x: 2, y: 3}
+    size: {x: 5.8, y: 6}
+    seconds: 0.15
+    clipSeconds: 0.22
+    speed: 10
+  sweep:
+    clip: attack3
+    kind: 0
+    offset: {x: 2.1, y: 1.6}
+    size: {x: 5.6, y: 3.2}
+    seconds: 0.15
+    clipSeconds: 0.22
+    speed: 12
+  slam:
+    clip: attack1
+    kind: 1
+    offset: {x: 2.2, y: 3.35}
+    size: {x: 5.5, y: 6.7}
+    seconds: 0.15
+    clipSeconds: 0.22
+    speed: 0
+  storm:
+    clip: attack3
+    kind: 0
+    offset: {x: 2.1, y: 1.6}
+    size: {x: 5.6, y: 3.2}
+    seconds: 0.15
+    clipSeconds: 0.22
+    speed: 17
+--- !u!114 &5126091352199793402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4748734859885547286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e9c1bc23051eb54aa309664db806c3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimator
+  animator: {fileID: 651510251387851178}
 --- !u!1 &4959610458964869719
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,6 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8480005408783175849}
   - component: {fileID: 7440690748830853397}
+  - component: {fileID: 651510251387851178}
   m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
@@ -291,7 +272,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3167725309151312216}
@@ -345,7 +326,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5808690400264076420, guid: ba16d62ec757fd944a77ed468c30f10c, type: 2}
+  m_Sprite: {fileID: 4723107735738678597, guid: ee5c52212c62eaa4cb7959161e530d1c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -356,6 +337,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &651510251387851178
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4959610458964869719}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: caf0e1a3304d14e4d94432bde52ea74e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5369521057884009429
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,7 +385,7 @@ Transform:
   m_GameObject: {fileID: 5369521057884009429}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 4.1, z: 0}
+  m_LocalPosition: {x: 0, y: 4.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -473,8 +476,8 @@ Transform:
   m_GameObject: {fileID: 5910544846948707948}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.1875, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8480005408783175849}

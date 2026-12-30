@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 655682400999349635}
   - component: {fileID: 6381064086778023202}
+  - component: {fileID: 2998708359195695790}
   m_Layer: 12
   m_Name: Sprite
   m_TagString: Untagged
@@ -25,8 +26,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4396082186817118835}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.4, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1995531522, guid: f307a124bddc48c498088238b779cd08, type: 3}
+  m_Sprite: {fileID: -6025730124729799805, guid: 074753dc7af4f2842b812cd8862b11c0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -92,6 +93,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2998708359195695790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4396082186817118835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb771d7b1e67b6046bf1edc50cc65bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipbook
+  target: {fileID: 6381064086778023202}
+  clips:
+  - name: fly
+    frames:
+    - {fileID: 8383388497487750666, guid: 074753dc7af4f2842b812cd8862b11c0, type: 3}
+    - {fileID: -6025730124729799805, guid: 074753dc7af4f2842b812cd8862b11c0, type: 3}
+    - {fileID: -4394547580005827180, guid: 074753dc7af4f2842b812cd8862b11c0, type: 3}
+    - {fileID: -6528231397746495835, guid: 074753dc7af4f2842b812cd8862b11c0, type: 3}
+    fps: 14
+    loop: 1
 --- !u!1 &5898101360016521611
 GameObject:
   m_ObjectHideFlags: 0
@@ -142,4 +165,11 @@ MonoBehaviour:
   radius: 0.6
   hearts: 1
   shake: 0
+  stickTime: 0
+  impact:
+  - {fileID: -4085701817799866075, guid: cba8c01044ecd444aae65ed912598570, type: 3}
+  - {fileID: -5964474748036044434, guid: cba8c01044ecd444aae65ed912598570, type: 3}
+  - {fileID: 1990628112201042793, guid: cba8c01044ecd444aae65ed912598570, type: 3}
+  - {fileID: -3628878560167924253, guid: cba8c01044ecd444aae65ed912598570, type: 3}
+  - {fileID: 7567364251426146524, guid: cba8c01044ecd444aae65ed912598570, type: 3}
   sprite: {fileID: 6381064086778023202}

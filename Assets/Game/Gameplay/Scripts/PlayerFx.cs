@@ -382,9 +382,16 @@ public class PlayerFx : MonoBehaviour
             return false;
         }
         mark = new Mark { enemy = enemy, shape = enemy.GetComponent<Collider2D>(), fire = fire, frames = fire ? flame : crystal, until = Time.time + seconds };
-        mark.sprites = new SpriteRenderer[3];
-        for (int i = 0; i < 3; i++)
+        // Two on a rat, more on a big one, and double size on a boss
+        Vector2 size = mark.shape.bounds.size;
+        int scale = size.y > 2.6f ? 2 : 1;
+        int count = fire ? Mathf.Clamp(Mathf.RoundToInt(size.x * size.y / (0.34f * scale * scale)), 2, 7) : Mathf.Clamp(Mathf.RoundToInt(size.x / (0.27f * scale)), 2, 5);
+        mark.sprites = new SpriteRenderer[count];
+        for (int i = 0; i < count; i++)
+        {
             mark.sprites[i] = NewSprite(fire ? "Fire" : "Ice", 4);
+            mark.sprites[i].transform.localScale = new Vector3(scale, scale, 1f);
+        }
         marks.Add(mark);
         return true;
     }
@@ -407,21 +414,22 @@ public class PlayerFx : MonoBehaviour
             // An enemy inside a portal is not there: its fire waits with it
             bool visible = mark.shape.enabled;
             Bounds bounds = mark.shape.bounds;
-            for (int k = 0; k < 3; k++)
+            int count = mark.sprites.Length;
+            for (int k = 0; k < count; k++)
             {
                 SpriteRenderer sprite = mark.sprites[k];
                 sprite.enabled = visible;
-                float side = k - 1f;
+                float side = 2f * k / (count - 1f) - 1f;
                 if (mark.fire)
                 {
                     sprite.sprite = mark.frames[(int)(Time.time * 12f + k * 1.7f) % mark.frames.Length];
-                    sprite.flipX = k == 1;
-                    sprite.transform.position = new Vector3(bounds.center.x + side * bounds.extents.x * 0.8f, bounds.min.y + bounds.size.y * (k == 1 ? 0.75f : 0.3f), 0f);
+                    sprite.flipX = k % 2 == 1;
+                    sprite.transform.position = new Vector3(bounds.center.x + side * bounds.extents.x * 0.8f, bounds.min.y + bounds.size.y * (k % 2 == 1 ? 0.75f : count > 3 && k % 4 == 2 ? 0.5f : 0.3f), 0f);
                 }
                 else
                 {
-                    sprite.sprite = mark.frames[k];
-                    sprite.transform.position = new Vector3(bounds.center.x + side * bounds.extents.x * 1.1f, bounds.min.y + (k == 1 ? 0.15f : 0.25f), 0f);
+                    sprite.sprite = mark.frames[k == 0 ? 0 : k == count - 1 ? 2 : 1];
+                    sprite.transform.position = new Vector3(bounds.center.x + side * bounds.extents.x * 1.1f, bounds.min.y + (k == 0 || k == count - 1 ? 0.25f : 0.15f) * sprite.transform.localScale.y, 0f);
                 }
             }
 

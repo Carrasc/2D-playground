@@ -225,7 +225,7 @@ public class WaveDirector : MonoBehaviour
         squad.skill = Mathf.Clamp01((firstSkill + skillPerWave * (wave - 1)) * difficulty);
         squad.rhythm = Mathf.Lerp(slowRhythm, fastRhythm, squad.skill) / difficulty;
         squad.maxAttackers = Mathf.Min(maxAttackers, firstAttackers + (wave - 1) / wavesPerAttacker);
-        squad.maxShooters = wave < 7 ? 1 : 2;
+        squad.maxShooters = wave < 4 ? 1 : wave < 15 ? 2 : 3;       // Huntresses and witches
         squad.rhythm *= Mathf.Lerp(1f, lateRhythm, LateShare);
         squad.maxAttackers = Mathf.Min(lateMaxAttackers, squad.maxAttackers + Late / wavesPerExtraAttacker);
         squad.maxShooters = Mathf.Min(lateMaxShooters, squad.maxShooters + Late / wavesPerExtraShooter);

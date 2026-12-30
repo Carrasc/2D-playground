@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-/// Falls from above onto a marked spot: arrows, rocks, lantern fire. The mark shows where, well before it lands.
+/// Falls from above onto a marked spot: spears, rocks, witch fire. The mark shows where, well before it lands.
 public class FallingHazard : MonoBehaviour
 {
     [SerializeField] private float fallTime = 0.35f;
@@ -9,6 +9,8 @@ public class FallingHazard : MonoBehaviour
     [SerializeField] private float radius = 0.6f;
     [SerializeField] private int hearts = 1;
     [SerializeField] private float shake = 0f;
+    [SerializeField] private float stickTime = 0f;          // Seconds it stays in the ground, harmless
+    [SerializeField] private Sprite[] impact;               // Played where it lands. Empty = a spark.
     [SerializeField] private SpriteRenderer sprite;
 
     /// Lands on the floor below the point after the delay (which includes the fall).
@@ -40,9 +42,17 @@ public class FallingHazard : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         Hit(ground + Vector2.up * 0.4f);
-        GameFx.HitSpark(transform.position);
+        if (impact.Length > 0)
+            GameFx.Burst(impact, transform.position);
+        else
+            GameFx.HitSpark(transform.position);
         if (shake > 0f)
             CameraShake.Shake(shake, 0.12f);
+        for (float t = 0f; t < stickTime; t += Time.deltaTime)
+        {
+            sprite.enabled = stickTime - t > 0.3f || Mathf.Repeat(t, 0.1f) < 0.05f;
+            yield return null;
+        }
         Destroy(gameObject);
     }
 

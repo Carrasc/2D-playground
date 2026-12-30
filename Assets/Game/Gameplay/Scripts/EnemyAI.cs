@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// Base of every wave enemy. It thinks until it starts an action (attack, dodge, stagger); an action is a small
 /// script of steps that runs in physics time. Subclasses only describe what they decide and what their moves look like.
-[RequireComponent(typeof(Enemy), typeof(Rigidbody2D), typeof(SpriteFlipbook))]
+[RequireComponent(typeof(Enemy), typeof(Rigidbody2D), typeof(CharacterAnimator))]
 public abstract class EnemyAI : MonoBehaviour
 {
     /// Every wave enemy that exists (also those still inside a portal)
@@ -21,6 +21,9 @@ public abstract class EnemyAI : MonoBehaviour
     [SerializeField] protected GameObject warning;              // "!" above the head during a telegraph
     [SerializeField] protected Color warningTint = new Color(1f, 0.65f, 0.55f);
     [SerializeField] private Color bodyTint = Color.white;      // Tells variants of the same sprite apart
+
+    [SerializeField] protected Color slashTint = Color.white;    // Of the effect that shows its blows
+    [SerializeField] private float strideSpeed = 6f;            // Speed at which the feet of the run animation do not slide
 
     [Header("Taking hits")]
     [SerializeField] private int staggerLimit = 1;              // Hits in a row that interrupt it, after that it keeps going
@@ -53,7 +56,7 @@ public abstract class EnemyAI : MonoBehaviour
 
     protected Rigidbody2D rb;
     protected BoxCollider2D body;
-    protected SpriteFlipbook book;
+    protected CharacterAnimator anim;
     protected Transform player;
     protected PlayerHealth playerHealth;
     protected EnemySquad squad;
@@ -75,7 +78,7 @@ public abstract class EnemyAI : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         body = GetComponent<BoxCollider2D>();
-        book = GetComponent<SpriteFlipbook>();
+        anim = GetComponent<CharacterAnimator>();
         Life = GetComponent<Enemy>();
         Life.HandlesKnockback = true;
         Life.Guards.Add((damage, direction, source) => IsHidden ? 0 : damage);
@@ -140,7 +143,17 @@ public abstract class EnemyAI : MonoBehaviour
     {
         if (Life.IsDead || IsHidden || squad == null)
             return;
-        book.Speed = Life.SpeedFactor;
+        Decide();
+        Vector2 velocity = rb.linearVelocity;
+        anim.Move(velocity.x, velocity.y, OnFloor, Mathf.Clamp(Mathf.Abs(velocity.x) / strideSpeed, 0.5f, 1.8f));
+    }
+
+    /// Shows the jump and fall animations while this is false
+    protected virtual bool OnFloor { get { return true; } }
+
+    private void Decide()
+    {
+        anim.Speed = Life.SpeedFactor;
         staggerCount = Mathf.Max(0f, staggerCount - Time.fixedDeltaTime / steadyTime);
 
         CheckLost();
@@ -219,6 +232,8 @@ public abstract class EnemyAI : MonoBehaviour
         unstoppable = false;
         isStunned = false;
         ShowWarning(false);
+        if (!Life.IsDead)
+            anim.Stop();
         ActionEnded();
     }
 
@@ -232,7 +247,7 @@ public abstract class EnemyAI : MonoBehaviour
     protected IEnumerator Telegraph(float seconds, string clip)
     {
         seconds = Mathf.Max(MinimumWindup, seconds * windupScale);
-        book.PlayFor(clip, seconds);
+        anim.Do(clip, seconds);
         ShowWarning(true);
         for (float t = 0f; t < seconds; t += Step)
         {
@@ -247,7 +262,7 @@ public abstract class EnemyAI : MonoBehaviour
     {
         isStunned = true;
         ShowColor();
-        book.Play(clip, true);
+        anim.Do(clip, seconds);
         for (float t = 0f; t < seconds; t += Step)
         {
             Brake();
@@ -355,7 +370,7 @@ public abstract class EnemyAI : MonoBehaviour
 
     private IEnumerator Stagger(float seconds)
     {
-        book.Play("hurt", true);
+        anim.Do("hurt", seconds);
         yield return Wait(seconds);
     }
 
@@ -378,14 +393,18 @@ public abstract class EnemyAI : MonoBehaviour
         EndAction();
         StopAllCoroutines();
         SetFade(1f);
-        book.Speed = 1f;
-        book.Play("death", true);
-        StartCoroutine(FadeAway());
+        anim.Speed = 1f;
+        StartCoroutine(Perish());
     }
 
-    private IEnumerator FadeAway()
+    /// Gets the body to the floor before it plays its death
+    protected virtual IEnumerator DeathFall() { yield break; }
+
+    private IEnumerator Perish()
     {
-        yield return new WaitForSeconds(IsBoss ? 1.4f : 0.55f);
+        yield return DeathFall();
+        anim.Do("death");
+        yield return new WaitForSeconds(anim.Length("death") + (IsBoss ? 0.8f : 0.3f));
         for (float t = 0.3f; t > 0f; t -= Time.deltaTime)
         {
             SetFade(t / 0.3f);

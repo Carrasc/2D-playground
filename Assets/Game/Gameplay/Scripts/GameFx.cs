@@ -38,6 +38,13 @@ public class GameFx : MonoBehaviour
             instance.StartCoroutine(instance.PlayFrames(instance.portalFrames, position, 12f, instance.portalHold));
     }
 
+    /// Plays any pictures once, for example the burst of a projectile
+    public static void Burst(Sprite[] frames, Vector2 position)
+    {
+        if (instance != null)
+            instance.StartCoroutine(instance.PlayFrames(frames, position, 20f, 0f));
+    }
+
     /// A puff, for example where somebody vanishes
     public static void Smoke(Vector2 position)
     {
@@ -56,7 +63,8 @@ public class GameFx : MonoBehaviour
     public static void Explode(Vector2 position, float radius, int enemyDamage, int hearts, DamageSource source = DamageSource.Explosion)
     {
         if (instance != null)
-            instance.StartCoroutine(instance.PlayFrames(instance.explosionFrames, position, 16f, 0f));
+            instance.StartCoroutine(instance.PlayFrames(instance.explosionFrames, position, 16f, 0f, Mathf.Max(1, Mathf.RoundToInt(radius))));
+        AttackFx.Blast(position, radius, hearts > 0 ? new Color(1f, 0.42f, 0.2f) : new Color(1f, 0.76f, 0.36f));    // Red hurts the player too
         CameraShake.Shake(3.5f, 0.25f);
 
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(position, radius, 1 << 9 | 1 << 10))
@@ -99,10 +107,11 @@ public class GameFx : MonoBehaviour
     }
 
     // Plays the frames once, holding the middle one for the given time
-    private IEnumerator PlayFrames(Sprite[] frames, Vector2 position, float fps, float hold)
+    private IEnumerator PlayFrames(Sprite[] frames, Vector2 position, float fps, float hold, int scale = 1)
     {
         SpriteRenderer sprite = pool.Count > 0 ? pool.Pop() : CreateRenderer();
         sprite.transform.position = position;
+        sprite.transform.localScale = new Vector3(scale, scale, 1f);
         sprite.enabled = true;
 
         for (int i = 0; i < frames.Length; i++)
@@ -112,6 +121,7 @@ public class GameFx : MonoBehaviour
         }
 
         sprite.enabled = false;
+        sprite.transform.localScale = Vector3.one;
         pool.Push(sprite);
     }
 

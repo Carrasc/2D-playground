@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1016565004, guid: e23bee89b35cc5a498f2504fb2a112aa, type: 3}
+  m_Sprite: {fileID: 229510066571671605, guid: 520b14713fd169c4c9a8dedce0b250f2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -175,9 +175,11 @@ MonoBehaviour:
   clips:
   - name: fuse
     frames:
-    - {fileID: 1016565004, guid: e23bee89b35cc5a498f2504fb2a112aa, type: 3}
-    - {fileID: -1066046021, guid: e23bee89b35cc5a498f2504fb2a112aa, type: 3}
-    fps: 6
+    - {fileID: 229510066571671605, guid: 520b14713fd169c4c9a8dedce0b250f2, type: 3}
+    - {fileID: 8383788793356958008, guid: 520b14713fd169c4c9a8dedce0b250f2, type: 3}
+    - {fileID: -1306968005993664237, guid: 520b14713fd169c4c9a8dedce0b250f2, type: 3}
+    - {fileID: 1203637479730760235, guid: 520b14713fd169c4c9a8dedce0b250f2, type: 3}
+    fps: 7
     loop: 1
 --- !u!114 &1455705178229761513
 MonoBehaviour:
@@ -191,9 +193,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b104f8d515a51fd4b92d7740c1324536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bomb
+  aimRange: 16
   fuse: 1.7
   explosionRadius: 1.9
   hearts: 1
   enemyDamage: 90
+  knockedDamage: 1.6
+  returnTime: 0.42
   knockAway: {x: 16, y: 7}
   book: {fileID: 6440738719827472219}

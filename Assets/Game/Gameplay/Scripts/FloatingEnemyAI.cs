@@ -1,10 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
-/// Movement and moves shared by enemies that float. They ignore walls and glide towards a point, so they are never stuck.
+/// Movement shared by enemies that float. They ignore walls and glide towards a point, so they are never stuck.
+/// Their position is the middle of the body, not the feet.
 public abstract class FloatingEnemyAI : EnemyAI
 {
+    [Header("Floating")]
+    [SerializeField] protected float feet = 0.84f;      // From the middle down to the feet
+
     protected float phase;      // So a group does not bob in step
+    private bool gliding;
 
     protected override void Awake()
     {
@@ -12,16 +17,71 @@ public abstract class FloatingEnemyAI : EnemyAI
         phase = Random.value * 10f;
     }
 
+    protected override void FixedUpdate()
+    {
+        base.FixedUpdate();
+        if (!Life.IsDead && !IsHidden)
+            Animate(rb.linearVelocity.magnitude);
+    }
+
+    /// Hovering or gliding also counts up and down. Two limits, so the pose does not flicker between them.
+    protected virtual void Animate(float speed)
+    {
+        gliding = speed > (gliding ? 1.5f : 3f);
+        anim.Move(gliding ? speed : 0f, rb.linearVelocity.y, true, 1f);
+    }
+
     protected override void Idle()
     {
         Glide(Center + new Vector2(0f, Mathf.Sin(Time.time * 2f + phase)), 1.5f);
-        book.Play("idle");
+        anim.Stop();
     }
 
     protected override void ActionEnded()
     {
         SetFade(1f);
         body.enabled = !Life.IsDead && !IsHidden;
+    }
+
+    /// Never with the feet in the floor
+    public override void PlaceAt(Vector2 point)
+    {
+        RaycastHit2D floor = Physics2D.Raycast(point + Vector2.up * 0.5f, Vector2.down, 0.5f + feet, FloorMask);
+        base.PlaceAt(floor ? floor.point + Vector2.up * (feet + 0.3f) : point);
+    }
+
+    // Hangs in the air for the blow, then sinks to the ground
+    protected override IEnumerator DeathFall()
+    {
+        anim.Do("hurt");
+        yield return new WaitForSeconds(anim.Length("hurt"));
+        anim.Stop();
+        yield return FallDown(feet, 16f);
+    }
+
+    /// Falls to the floor below. Depth: how far the lowest point of the picture is below the middle.
+    protected IEnumerator FallDown(float depth, float gravity)
+    {
+        // It can die inside a wall: then it comes out at the closest open place
+        Vector2 from = transform.position, open = from;
+        for (int i = 0; i < 32 && Physics2D.OverlapPoint(open, FloorMask); i++)
+            open = from + (Vector2)(Quaternion.Euler(0f, 0f, 45f * i) * Vector2.up) * (1 + i / 8);
+        RaycastHit2D floor = Physics2D.Raycast(open, Vector2.down, 80f, FloorMask);
+        Vector2 to = floor.point + Vector2.up * depth;
+        if (!floor || (to - from).sqrMagnitude < 0.01f)
+            yield break;
+
+        anim.Move(0f, -1f, true, 1f);
+        rb.simulated = false;
+        // From very high up it falls faster, nobody waits for that
+        float time = Mathf.Clamp(Mathf.Sqrt(2f * Mathf.Abs(from.y - to.y) / gravity), 0.1f, 1.1f);
+        for (float t = Time.deltaTime; t < time; t += Time.deltaTime)
+        {
+            float part = t / time;
+            transform.position = new Vector2(Mathf.Lerp(from.x, to.x, part), Mathf.Lerp(from.y, to.y, part * part));
+            yield return null;
+        }
+        transform.position = to;
     }
 
     protected void Glide(Vector2 target, float speed)
@@ -58,57 +118,6 @@ public abstract class FloatingEnemyAI : EnemyAI
         }
         SetFade(to);
         body.enabled = to > 0.5f;
-    }
-
-    /// Behind the player or above, wherever there is open air
-    protected Vector2 Ambush()
-    {
-        Vector2 origin = squad.PlayerPosition;
-        int behind = -CharacterController2D.facingDirection;
-        Vector2 back = new Vector2(behind * 4.2f, 1.8f), above = new Vector2(behind * 1.5f, 4.2f), front = new Vector2(-behind * 4.2f, 1.8f);
-        bool preferAbove = Chance(0.4f);
-        Vector2 first = origin + (preferAbove ? above : back), second = origin + (preferAbove ? back : above);
-        return InsideArena(InOpenAir(first) ? first : InOpenAir(second) ? second : origin + front);
-    }
-
-    /// Down through the player and up again on the other side
-    protected IEnumerator Swoop(float warningTime, float speed, Vector2 size)
-    {
-        Face(ToPlayer.x);
-        rb.linearVelocity = -ToPlayer.normalized * 2.5f;
-        yield return Telegraph(warningTime, "idle");
-
-        Vector2 start = transform.position;
-        Vector2 through = squad.PlayerPosition + squad.PlayerVelocity * 0.12f;
-        Vector2 end = through + new Vector2(Mathf.Sign(through.x - start.x) * 3.5f, Mathf.Max(1f, (start.y - through.y) * 0.7f));
-        // The control point that makes the curve pass exactly through the player's position halfway
-        Vector2 control = 2f * through - 0.5f * (start + end);
-        float time = Mathf.Max(0.35f, ((through - start).magnitude + (end - through).magnitude) / speed);
-        Face(end.x - start.x);
-        landed = false;
-        unstoppable = true;
-        for (float t = 0f; t < time; t += Step)
-        {
-            float next = Mathf.Min(1f, (t + Step) / time);
-            Vector2 point = (1f - next) * (1f - next) * start + 2f * (1f - next) * next * control + next * next * end;
-            rb.linearVelocity = (point - rb.position) / Time.fixedDeltaTime;
-            HitPlayer(rb.position, size);
-            yield return null;
-        }
-        unstoppable = false;
-        rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, 6f);
-    }
-
-    /// Calls a skeleton out of the ground on one side of the player. Null when there is no floor.
-    protected HuskAI SummonHusk(HuskAI prefab, int side)
-    {
-        Vector2 point = squad.LandingSpot + new Vector2(side * Random.Range(3.5f, 5.5f), 0.5f);
-        int node = NavMap.Instance != null ? NavMap.Instance.NodeAt(NavMap.Agile, point, 6f) : -1;
-        if (node < 0)
-            return null;
-        HuskAI husk = Instantiate(prefab);
-        husk.PlaceAt(NavMap.Agile.nodes[node].position);
-        return husk;
     }
 
     /// Keeps a point inside the arena
